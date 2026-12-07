@@ -1,0 +1,53 @@
+{
+    "name": "purpleume/purpleume",
+    "description": "Server SDK for purpleUMe: mint connection tokens, call the REST API, verify webhooks.",
+    "type": "library",
+    "license": "Apache-2.0",
+    "keywords": ["purpleume", "webrtc", "video", "moderation", "jwt", "webhook"],
+    "homepage": "https://purpleume.com/docs/server-sdks/",
+    "authors": [
+        {
+            "name": "Purple Computer, Inc.",
+            "homepage": "https://purpleume.com"
+        }
+    ],
+    "support": {
+        "docs": "https://purpleume.com/docs/server-sdks/",
+        "issues": "https://github.com/purple-computer/purpleume-php-sdk/issues",
+        "source": "https://github.com/purple-computer/purpleume-php-sdk"
+    },
+    "require": {
+        "php": ">=8.3",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-sodium": "*"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "2.4.0",
+        "phpunit/phpunit": "12.5.47"
+    },
+    "autoload": {
+        "psr-4": {
+            "Purpleume\\": "src/"
+        },
+        "files": [
+            "src/functions.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Purpleume\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.0"
+        },
+        "sort-packages": true,
+        "allow-plugins": false
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --no-progress --memory-limit=1G"
+    }
+}
