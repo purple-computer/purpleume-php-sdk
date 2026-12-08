@@ -51,6 +51,8 @@ const EVENT_TYPES = [
     'moderation.flagged',
     'moderation.unavailable',
     'moderation.recovered',
+    'moderation.paused',
+    'moderation.resumed',
     'usage.free_tier_threshold',
     'webhook.test',
 ];

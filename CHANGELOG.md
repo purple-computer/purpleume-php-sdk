@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-beta.1
+
+- The webhook types `moderation.paused` (the account's moderation was paused: the Free plan's
+  monthly limit, or a sign-up under review) and `moderation.resumed` are known event types
+  (`EVENT_TYPES`), and the README lists their payloads.
+
 ## 0.1.0-beta.0
 
 First preview release.

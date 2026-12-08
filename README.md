@@ -21,8 +21,8 @@ mobile app; those use the client SDKs with a token minted here.
 composer require purpleume/purpleume
 ```
 
-Preview release (`0.1.0-beta.0`) during beta testing: the API can still change between preview
-versions. Composer picks a preview only when asked for it: `composer require purpleume/purpleume:0.1.0-beta.0`
+Preview release (`0.1.0-beta.1`) during beta testing: the API can still change between preview
+versions. Composer picks a preview only when asked for it: `composer require purpleume/purpleume:0.1.0-beta.1`
 (or `"minimum-stability": "beta"` in your `composer.json`).
 
 ```php
@@ -256,6 +256,8 @@ Event types (`Purpleume\EVENT_TYPES`; `Purpleume\isKnownEventType($type)`):
 | `track.published`, `track.unpublished` | `room`, `participant`, `track` |
 | `moderation.flagged` | `room`, `participant`, `category`, `score`, `action` ... |
 | `moderation.unavailable`, `moderation.recovered` | the region's moderation availability |
+| `moderation.paused` | the account's moderation was paused: `account`, `reason` (`quota`, `review`, or a value added later), `room` (or `null`), `resumesAt` (or `null`); with the monthly limit also `usedMinutes` and `limitMinutes`. No video is analysed; it keeps flowing with fail mode `open` and is held back with `closed`. `$event->region` is `null` when `room` is |
+| `moderation.resumed` | `account`, `reason` (of the pause that ended), `room` (or `null`) |
 | `usage.free_tier_threshold` | `meter`, `percent`, `used`, `included`, and the billing period `periodStart` / `periodEnd`; `$event->region` is `null` |
 | `webhook.test` | `message` |
 

@@ -9,7 +9,7 @@ namespace Purpleume;
  */
 final class Version
 {
-    public const VERSION = '0.1.0-beta.0';
+    public const VERSION = '0.1.0-beta.1';
 
     private function __construct()
     {

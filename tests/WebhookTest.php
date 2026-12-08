@@ -288,7 +288,18 @@ final class WebhookTest extends TestCase
         self::assertTrue(isKnownEventType('room.started'));
         self::assertSame(['x' => 1], $event->data);
         self::assertSame('sjc', $event->region);
-        self::assertCount(11, EVENT_TYPES);
+        self::assertCount(13, EVENT_TYPES);
+    }
+
+    public function testModerationPausedWithoutARoom(): void
+    {
+        $data = ['account' => 'acct_1', 'reason' => 'quota', 'room' => null, 'resumesAt' => '2027-01-07T00:00:00Z', 'usedMinutes' => 60, 'limitMinutes' => 60];
+        $body = self::envelope('moderation.paused', null, $data);
+        $event = Webhook::verify($body, Webhook::sign($body, self::SECRET, self::T), self::SECRET, now: self::T);
+        self::assertTrue(isKnownEventType($event->type));
+        self::assertTrue(isKnownEventType('moderation.resumed'));
+        self::assertNull($event->region);
+        self::assertSame($data, $event->data);
     }
 
     public function testIsByteExact(): void
